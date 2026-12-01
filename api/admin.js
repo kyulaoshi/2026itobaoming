@@ -18,7 +18,7 @@ const ACTIONS = {
   save_layout: (b) => rpc('admin_save_layout', { p: Array.isArray(b.sections) ? b.sections : [], p_dsl: b.dsl == null ? null : String(b.dsl).slice(0, 20000) }),
 };
 
-const SETTINGS_KEYS = ['title', 'subtitle', 'kicker', 'performers', 'hosts', 'pamphlet_url', 'date_text', 'event_at', 'venue', 'venue_address', 'organizer', 'price_text',
+const SETTINGS_KEYS = ['popup_enabled', 'popup_title', 'popup_body', 'title', 'subtitle', 'kicker', 'performers', 'hosts', 'pamphlet_url', 'date_text', 'event_at', 'venue', 'venue_address', 'organizer', 'price_text',
   'pickup_text', 'program', 'notice', 'max_seats_per_person', 'hold_minutes', 'reservation_open', 'reservation_prefix'];
 function pickSettings(s) {
   const out = {};

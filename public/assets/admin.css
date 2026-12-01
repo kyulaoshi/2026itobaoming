@@ -158,3 +158,6 @@ textarea.dsl { min-height: 520px; font-family: ui-monospace, SFMono-Regular, Men
 .dsl-help td:first-child { white-space: nowrap; }
 .layout-total div { text-align: right; }
 @media (max-width: 1180px) { .layout-grid { grid-template-columns: 1fr; } textarea.dsl { min-height: 360px; } }
+/* 스위치가 .field label 규칙에 덮여 깨지던 문제 수정 */
+.field label.switch { display: inline-flex; margin: 0; font-size: 15px; color: var(--text); }
+.switch .track { display: inline-block; flex: none; }

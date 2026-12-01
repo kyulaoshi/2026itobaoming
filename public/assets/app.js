@@ -574,6 +574,26 @@
     } finally { state.submitting = false; }
   }
 
+  /* ---------- 공지 팝업 (관리자 화면에서 켜기/끄기·문구 수정) ---------- */
+  function showPopup() {
+    const st = state.settings || {};
+    if (!st.popup_enabled || !(st.popup_title || st.popup_body)) return;
+    if (['done', 'manage'].includes(state.view)) return;
+    const today = new Date().toISOString().slice(0, 10);
+    let h = 0; for (const c of (st.popup_title || '') + (st.popup_body || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const key = 'ito-popup-hide-' + h.toString(36);
+    try { if (localStorage.getItem(key) === today) return; } catch (e) { /* noop */ }
+    ITO.modal({
+      title: st.popup_title || '공지',
+      body: `<p style="white-space:pre-line;font-size:15.5px;line-height:1.7;color:var(--text);margin:0">${esc(st.popup_body || '')}</p>`,
+      actions: [
+        { label: '오늘 하루 보지 않기', onClick: () => { try { localStorage.setItem(key, today); } catch (e) { /* noop */ } } },
+        { label: '닫기' },
+        { label: '예약 확인/변경 하기', primary: true, value: 'lookup' },
+      ],
+    }).then((v) => { if (v === 'lookup') openLookup(); });
+  }
+
   /* ---------- 시작 ---------- */
   async function start() {
     route();
@@ -591,6 +611,7 @@
       } catch (e) { /* noop */ }
       state.loaded = true;
       renderSummary(); route();
+      showPopup();
       api.subscribe(applySeat, setLive);
       setInterval(tick, 1000);
       setInterval(() => resync(false), 60000);

@@ -372,14 +372,16 @@
   });
 
   /* ---------- 공연 정보 ---------- */
-  const SF = ['title', 'subtitle', 'kicker', 'performers', 'hosts', 'pamphlet_url', 'date_text', 'venue', 'venue_address', 'organizer', 'price_text', 'pickup_text', 'program', 'notice', 'reservation_prefix'];
+  const SF = ['popup_title', 'popup_body', 'title', 'subtitle', 'kicker', 'performers', 'hosts', 'pamphlet_url', 'date_text', 'venue', 'venue_address', 'organizer', 'price_text', 'pickup_text', 'program', 'notice', 'reservation_prefix'];
   function fillSettings() {
     const s = st.settings;
     for (const k of SF) $(`#s-${k}`).value = s[k] || '';
     $('#s-max').value = s.max_seats_per_person; $('#s-hold').value = s.hold_minutes;
     $('#s-open').checked = !!s.reservation_open; $('#s-open-lbl').textContent = s.reservation_open ? '접수 중' : '마감';
+    $('#s-popup').checked = !!s.popup_enabled; $('#s-popup-lbl').textContent = s.popup_enabled ? '켜짐' : '꺼짐';
     if (s.event_at) { const d = new Date(s.event_at); const p = (n) => String(n).padStart(2, '0'); $('#s-event_at').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
   }
+  $('#s-popup').addEventListener('change', (e) => ($('#s-popup-lbl').textContent = e.target.checked ? '켜짐' : '꺼짐'));
   $('#s-open').addEventListener('change', (e) => ($('#s-open-lbl').textContent = e.target.checked ? '접수 중' : '마감'));
   $('#settings-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -392,6 +394,7 @@
     out.max_seats_per_person = Math.max(1, Math.min(20, parseInt($('#s-max').value, 10) || 4));
     out.hold_minutes = Math.max(2, Math.min(30, parseInt($('#s-hold').value, 10) || 10));
     out.reservation_open = $('#s-open').checked;
+    out.popup_enabled = $('#s-popup').checked;
     const ev = $('#s-event_at').value; out.event_at = ev ? new Date(ev).toISOString() : '';
     const btn = $('#btn-save-settings'); btn.disabled = true;
     try { st.settings = Object.assign(st.settings, await api.updateSettings(out)); fillSettings(); renderHead(); ITO.toast('공연 정보를 저장했습니다. 관객 화면에는 새로고침 시 반영됩니다.', 'ok'); }

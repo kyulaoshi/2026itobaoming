@@ -156,6 +156,14 @@
             <div class="field span2"><label for="s-program">프로그램 (한 줄에 한 곡)</label><textarea class="input" id="s-program" name="program" rows="4"></textarea></div>
             <div class="field span2"><label for="s-notice">관람 안내 (한 줄에 한 항목)</label><textarea class="input" id="s-notice" name="notice" rows="4"></textarea></div>
           </div>
+          <h3 class="form-sec">팝업 공지</h3>
+          <div class="grid2">
+            <div class="field span2"><label>사이트 접속 시 팝업 띄우기</label>
+              <label class="switch"><input type="checkbox" id="s-popup"><span class="track"></span><span class="lbl" id="s-popup-lbl">켜짐</span></label>
+              <div class="help">관객이 ‘오늘 하루 보지 않기’를 눌러도, 제목이나 내용을 바꾸면 다시 보입니다.</div></div>
+            <div class="field span2"><label for="s-popup_title">팝업 제목</label><input class="input" id="s-popup_title" maxlength="60"></div>
+            <div class="field span2"><label for="s-popup_body">팝업 내용 (줄바꿈 그대로 표시)</label><textarea class="input" id="s-popup_body" rows="8"></textarea></div>
+          </div>
           <h3 class="form-sec">예약 운영 설정</h3>
           <div class="grid3">
             <div class="field"><label for="s-max">1인당 최대 예약 좌석 수</label><input class="input" id="s-max" name="max_seats_per_person" type="number" min="1" max="20"><div class="help">한 번의 예약 및 같은 연락처 기준 합계</div></div>
