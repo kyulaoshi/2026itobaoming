@@ -73,7 +73,7 @@
   function bindSettings() {
     const s = state.settings; if (!s) return;
     $$('[data-bind]').forEach((el) => { const v = s[el.dataset.bind]; if (v != null && v !== '') el.textContent = v; });
-    document.title = `${s.title} · 무료 좌석 예약`;
+    document.title = `${s.title} 좌석예약`;
     const prog = String(s.program || '').split('\n').map((x) => x.trim()).filter(Boolean);
     $('#program-card').hidden = !prog.length;
     $('#program-list').innerHTML = prog.map((p) => {
@@ -193,7 +193,8 @@
     if (!cur) { state.seats.set(row.id, row); return scheduleRerender(); }
     Object.assign(cur, row);
     // 내 좌석이 다른 상태로 바뀌었다면(관리자 처리 등) 내 선택에서 제거
-    if (state.mine.has(row.id) && row.status !== 'held') {
+    // 예약·좌석 변경 처리 중에는 내 좌석이 '예약 완료'로 바뀌는 게 정상이므로 만료 안내를 띄우지 않음
+    if (state.mine.has(row.id) && row.status !== 'held' && !(state.submitting && row.status === 'reserved')) {
       state.mine.delete(row.id);
       ITO.toast(`선택했던 ${cur.label} 좌석의 선택 시간이 만료되어 해제되었습니다.`, 'warn');
       if (state.view === 'form' && !state.mine.size) go('seats'); else if (state.view === 'form') renderForm();
